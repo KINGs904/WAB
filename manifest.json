@@ -1,0 +1,20 @@
+
+{
+  "name": "WAB Banking",
+  "short_name": "WAB",
+  "description": "WAB mobile banking",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#1769e0",
+  "icons": [
+    {
+      "src": "./icons/wab-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

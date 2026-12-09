@@ -1,0 +1,326 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+
+    <meta name="theme-color" content="#ffffff">
+
+    <title>WAB Mobile Banking</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="./manifest.json">
+    <meta name="theme-color" content="#1769e0">
+</head>
+
+<body>
+
+<!-- LOGIN SCREEN -->
+
+<section id="loginScreen" class="auth-screen">
+
+    <div class="brand">
+        <div class="brand-icon">W</div>
+        <h2>WAB</h2>
+    </div>
+    <div class="auth-content">
+        
+
+
+        <h1>Welcome back</h1>
+        <p>Login to your WAB account</p>
+
+        <form id="loginForm">
+
+            <label>Email address</label>
+            <input type="email" id="loginEmail"
+                   placeholder="Enter email" required>
+
+            <label>Password</label>
+            <input type="password" id="loginPassword"
+                   placeholder="Enter password" required>
+
+            <button class="main-btn" type="submit">
+                Login →
+            </button>
+
+        </form>
+
+        <p class="auth-switch">
+            New to WAB?
+            <button id="openRegister">Create account</button>
+        </p>
+    </div>
+
+    <div id="authMessage" class="auth-message"></div>
+
+    <small class="auth-footer">
+        WAB Banking · Frontend demonstration
+    </small>
+
+</section>
+
+
+<!-- REGISTRATION SCREEN -->
+
+<section id="registerScreen" class="auth-screen hidden">
+
+    <div class="brand">
+        <div class="brand-icon">W</div>
+        <h2>WAB</h2>
+    </div>
+
+    <div class="auth-content">
+        <h1>Create account</h1>
+        <p>Start your banking journey</p>
+
+        <form id="registerForm">
+
+            <label>Full name</label>
+            <input type="text" id="fullName"
+                   placeholder="Enter full name" required>
+
+            <label>Email address</label>
+            <input type="email" id="registerEmail"
+                   placeholder="Enter email" required>
+
+            <label>Password</label>
+            <input type="password" id="registerPassword"
+                   placeholder="Minimum 8 characters"
+                   minlength="8" required>
+
+            <button class="main-btn" type="submit">
+                Register →
+            </button>
+
+        </form>
+
+        <p class="auth-switch">
+            Already registered?
+            <button id="openLogin">Login</button>
+        </p>
+    </div>
+
+    <div class="auth-message" id="registerMessage"></div>
+
+</section>
+
+
+<!-- BANKING DASHBOARD -->
+
+<section id="bankScreen" class="bank-screen hidden">
+
+    <header class="topbar">
+
+        <div class="brand">
+            <div class="brand-icon">W</div>
+            <h2>WAB</h2>
+        </div>
+
+        <button id="enableNotificationsBtn">♧<span></span>
+        </button>
+
+    </header>
+
+
+    <!-- HOME PAGE -->
+
+    <main id="homePage" class="page active">
+
+        <div class="greeting">
+            <div>
+                <p>Welcome back,</p>
+                <h2 id="customerName">Customer</h2>
+            </div>
+
+            <div class="avatar" id="customerAvatar">C</div>
+        </div>
+
+
+        <div class="balance-card">
+
+            <div class="balance-top">
+                <span>Total account balance</span>
+
+                <button id="toggleBalance">Hide</button>
+            </div>
+
+            <h1 id="balanceAmount">₦0.00</h1>
+
+            <div class="account-info">
+                <div>
+                    <small>WAB ACCOUNT NUMBER</small>
+                    <p id="accountNumber">0000000000</p>
+                </div>
+
+                <button id="copyAccount">Copy</button>
+            </div>
+
+        </div>
+
+
+        <div class="section-heading">
+            <h3>Quick actions</h3>
+            <span>Banking services</span>
+        </div>
+
+
+        <div class="actions">
+
+            <button class="action" onclick="showNotice('Transfer service will be connected to the secure backend.')">
+                <span class="action-icon blue">↗</span>
+                <small>Transfer</small>
+            </button>
+
+            <button class="action" onclick="showNotice('Receive money feature coming soon.')">
+                <span class="action-icon green">↓</span>
+                <small>Receive</small>
+            </button>
+
+            <button class="action" onclick="showNotice('Airtime service coming soon.')">
+                <span class="action-icon orange">▣</span>
+                <small>Airtime</small>
+            </button>
+
+            <button class="action" onclick="showNotice('Data purchase service coming soon.')">
+                <span class="action-icon purple">◉</span>
+                <small>Data</small>
+            </button>
+
+        </div>
+
+
+        <div class="section-heading transactions-heading">
+            <h3>Recent transactions</h3>
+            <button onclick="navigate('historyPage')">See all</button>
+        </div>
+
+
+        <div class="transaction-list">
+
+            <div class="transaction">
+                <div class="transaction-icon received">↓</div>
+
+                <div class="transaction-info">
+                    <strong>Welcome to WAB</strong>
+                    <small>Account activity</small>
+                </div>
+
+                <span class="transaction-status">Demo</span>
+            </div>
+
+            <div class="transaction">
+                <div class="transaction-icon sent">↗</div>
+
+                <div class="transaction-info">
+                    <strong>No transfers yet</strong>
+                    <small>Your activity will appear here</small>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- HISTORY PAGE -->
+
+    <main id="historyPage" class="page">
+
+        <h2 class="page-title">Transactions</h2>
+        <p class="page-subtitle">Your account activity</p>
+
+        <div class="empty-state">
+            <div>▤</div>
+            <h3>No transactions yet</h3>
+            <p>Your transactions will appear here.</p>
+        </div>
+
+    </main>
+
+
+    <!-- CARDS PAGE -->
+
+    <main id="cardsPage" class="page">
+
+        <h2 class="page-title">My cards</h2>
+        <p class="page-subtitle">Manage your bank cards</p>
+
+        <div class="empty-state">
+            <div>▣</div>
+            <h3>No cards available</h3>
+            <p>Card services will be available after backend integration.</p>
+        </div>
+
+    </main>
+
+
+    <!-- PROFILE PAGE -->
+
+    <main id="profilePage" class="page">
+
+        <h2 class="page-title">My profile</h2>
+
+        <div class="profile-card">
+            <div class="avatar large" id="profileAvatar">C</div>
+
+            <h3 id="profileName">Customer</h3>
+            <p id="profileEmail">customer@example.com</p>
+        </div>
+
+        <div class="profile-menu">
+            <div>👤 Personal information</div>
+            <div>🔒 Security settings</div>
+            <div>❓ Help and support</div>
+            <div>⚙️ App settings</div>
+        </div>
+
+        <button class="logout-btn" id="logoutBtn">
+            Sign out
+        </button>
+
+    </main>
+
+
+    <!-- BOTTOM NAVIGATION -->
+
+    <nav class="bottom-nav">
+
+        <button class="nav-item selected"
+                data-page="homePage">
+            <span>⌂</span>
+            <small>Home</small>
+        </button>
+
+        <button class="nav-item"
+                data-page="historyPage">
+            <span>▤</span>
+            <small>History</small>
+        </button>
+
+        <button class="nav-item"
+                data-page="cardsPage">
+            <span>▣</span>
+            <small>Cards</small>
+        </button>
+
+        <button class="nav-item"
+                data-page="profilePage">
+            <span>♙</span>
+            <small>Profile</small>
+        </button>
+
+    </nav>
+
+</section>
+
+
+<div id="toast" class="toast"></div>
+
+<script src="dashboard.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
